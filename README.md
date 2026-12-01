@@ -214,3 +214,47 @@ pantalla del listado. Todavía no crea registros en
 la API REST, ya que la petición POST se implementará
 en la sesión 10.
 
+
+## Sesión 10 - Operaciones CRUD con API REST
+
+En esta sesión completé las operaciones CRUD de TaskFlow
+mediante peticiones HTTP utilizando Dio y JSONPlaceholder,
+manteniendo la arquitectura MVVM y Provider.
+
+### Funcionalidades implementadas
+
+- Creación de tareas mediante POST.
+- Consulta de tareas mediante GET.
+- Edición del título mediante PATCH.
+- Eliminación de tareas mediante DELETE.
+- Diálogo de confirmación antes de eliminar.
+- Mensajes de éxito y error mediante SnackBar.
+- Actualización del listado después de cada operación exitosa.
+
+### Trabajo autónomo incremental
+
+Completé el flujo de creación, edición y eliminación de
+tareas utilizando la API REST y mapas JSON para enviar
+los datos correspondientes.
+
+### Pruebas realizadas
+
+- Creación de una nueva tarea.
+- Edición del título de una tarea existente.
+- Cancelación de una eliminación.
+- Eliminación de una tarea con confirmación.
+- Manejo de errores de conexión al crear una tarea.
+- Reinicio de la aplicación para comprobar la
+  persistencia simulada.
+
+### Limitaciones de la API
+
+JSONPlaceholder simula las operaciones de escritura
+mediante POST, PATCH y DELETE, pero no almacena
+permanentemente los cambios.
+
+Al realizar una nueva consulta o reiniciar la aplicación,
+se recuperan los datos originales de la API.
+
+La descripción y la prioridad de las tareas creadas
+se conservan localmente durante la ejecución.
