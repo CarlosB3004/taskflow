@@ -27,30 +27,38 @@ class TaskListScreen extends StatelessWidget {
       ),
       body: _buildBody(context, viewModel),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final draft = await context.push<TaskDraft>('/new');
-          if (!context.mounted || draft == null) return;
+        onPressed: viewModel.isSaving
+            ? null
+            : () async {
+                final draft = await context.push<TaskDraft>('/new');
+                if (!context.mounted || draft == null) return;
 
-          try {
-            await context.read<TasksViewModel>().createTask(
-              draft.title,
-              draft.description,
-              draft.priority,
-            );
-            if (context.mounted) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Tarea creada')));
-            }
-          } catch (_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No se pudo crear la tarea')),
-              );
-            }
-          }
-        },
+                final currentViewModel = context.read<TasksViewModel>();
+                if (currentViewModel.isSaving) return;
+
+                try {
+                  await currentViewModel.createTask(
+                    draft.title,
+                    draft.description,
+                    draft.priority,
+                  );
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Tarea creada')),
+                    );
+                  }
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('No se pudo crear la tarea'),
+                      ),
+                    );
+                  }
+                }
+              },
         icon: const Icon(Icons.add),
-        label: const Text('Nueva tarea'),
+        label: Text(viewModel.isSaving ? 'Guardando...' : 'Nueva tarea'),
       ),
     );
   }

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import 'tasks_view_model.dart';
 
 class TaskDraft {
   const TaskDraft(this.title, this.description, this.priority, {this.date});
@@ -24,6 +27,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
   String _priority = 'Media';
   DateTime? _selectedDate;
+  bool _isSubmitting = false;
 
   @override
   void dispose() {
@@ -50,7 +54,13 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
   }
 
   void _submit() {
+    if (_isSubmitting || context.read<TasksViewModel>().isSaving) return;
+
     if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isSubmitting = true;
+    });
 
     final draft = TaskDraft(
       _title.text.trim(),
@@ -65,6 +75,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
   @override
   Widget build(BuildContext context) {
     final selectedDate = _selectedDate;
+    final isSaving = context.watch<TasksViewModel>().isSaving;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Nueva tarea')),
@@ -118,7 +129,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _submit, child: const Text('Guardar')),
+            FilledButton(
+              onPressed: isSaving || _isSubmitting ? null : _submit,
+              child: const Text('Guardar'),
+            ),
           ],
         ),
       ),

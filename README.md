@@ -258,3 +258,39 @@ se recuperan los datos originales de la API.
 
 La descripción y la prioridad de las tareas creadas
 se conservan localmente durante la ejecución.
+
+
+## Sesión 11 - Manejo de errores y recuperación
+
+En esta sesión mejoré el manejo de errores de TaskFlow,
+permitiendo distinguir diferentes fallos de la API REST
+y evitando solicitudes repetidas durante las operaciones CRUD.
+
+### Funcionalidades implementadas
+
+- Creación de la excepción de dominio TaskFailure.
+- Identificación de errores de conexión.
+- Manejo de tiempos de espera agotados.
+- Identificación de respuestas HTTP incorrectas.
+- Mensajes de error comprensibles para el usuario.
+- Recuperación mediante el botón Reintentar.
+- Control de envíos mediante la bandera isSaving.
+- Deshabilitación de botones durante las solicitudes.
+- Restablecimiento del estado mediante finally.
+
+### Trabajo autónomo incremental
+
+Implementé el manejo de excepciones y el control de
+envíos repetidos, manteniendo la arquitectura MVVM,
+Provider y las operaciones CRUD de la sesión anterior.
+
+### Pruebas realizadas
+
+- Simulación de pérdida de conexión a internet.
+- Recuperación mediante el botón Reintentar.
+- Simulación de error HTTP 404.
+- Restauración de la ruta original de la API.
+- Creación de tareas con respuesta HTTP 201.
+- Edición de tareas con respuesta HTTP 200.
+- Eliminación de tareas con respuesta HTTP 200.
+- Comprobación de solicitudes sin duplicados registrados.
