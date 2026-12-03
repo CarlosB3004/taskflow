@@ -294,3 +294,62 @@ Provider y las operaciones CRUD de la sesión anterior.
 - Edición de tareas con respuesta HTTP 200.
 - Eliminación de tareas con respuesta HTTP 200.
 - Comprobación de solicitudes sin duplicados registrados.
+
+
+## Sesión 12 - Pruebas de modelos, ViewModel y widgets
+
+En esta sesión implementé pruebas automatizadas para
+comprobar el funcionamiento de TaskFlow, utilizando
+flutter_test y un repositorio falso en memoria, sin
+depender de la conexión a la API REST.
+
+### Funcionalidades implementadas
+
+- Prueba unitaria de conversión de datos JSON al modelo Task.
+- Creación de FakeTaskRepository para simular datos locales.
+- Prueba del estado vacío del ViewModel.
+- Prueba del manejo de errores durante la carga de tareas.
+- Prueba de validación del título obligatorio del formulario.
+- Prueba de visualización del estado vacío de la lista.
+- Actualización de la prueba anterior del listado de tareas.
+
+### Archivos de pruebas
+
+- test/task_model_test.dart
+- test/fake_task_repository.dart
+- test/tasks_view_model_test.dart
+- test/task_widgets_test.dart
+- test/widget_test.dart
+
+### Trabajo autónomo incremental
+
+Implementé las pruebas del modelo, ViewModel y widgets
+utilizando datos controlados en memoria. También actualicé
+la prueba anterior para que se adapte al funcionamiento
+actual de TaskFlow.
+
+### Pruebas realizadas
+
+- Conversión del campo completed y asignación de valores
+  predeterminados en el modelo Task.
+- Carga de una lista vacía en el ViewModel.
+- Simulación de un error de conexión mediante TaskFailure.
+- Validación del formulario al guardar un título vacío.
+- Visualización del mensaje de lista vacía.
+- Visualización del listado de tareas del repositorio local.
+
+### Resultados obtenidos
+
+Ejecuté las pruebas mediante el comando flutter test,
+obteniendo los siguientes resultados:
+
+- Total de pruebas: 6.
+- Pruebas exitosas: 6.
+- Pruebas fallidas: 0.
+- Porcentaje de éxito: 100%.
+
+También ejecuté las pruebas sin conexión a internet,
+comprobando que funcionan correctamente sin consultar
+JSONPlaceholder.
+
+Resultado final: All tests passed!

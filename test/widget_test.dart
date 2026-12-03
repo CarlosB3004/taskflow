@@ -9,15 +9,20 @@ void main() {
     WidgetTester tester,
   ) async {
     final repository = LocalTaskRepository();
+    final model = TasksViewModel(repository);
+
+    await model.loadTasks();
 
     await tester.pumpWidget(
-      ChangeNotifierProvider<TasksViewModel>(
-        create: (_) => TasksViewModel(repository),
+      ChangeNotifierProvider<TasksViewModel>.value(
+        value: model,
         child: const TaskFlowApp(),
       ),
     );
 
+    await tester.pumpAndSettle();
+
     expect(find.text('Mis tareas'), findsOneWidget);
-    expect(find.text('Leer documentación'), findsOneWidget);
+    expect(find.text('Completar Codelab 05'), findsOneWidget);
   });
 }
